@@ -15,7 +15,7 @@ export class AuthService {
   public currentUser$ = this.currentUserSubject.asObservable();
 
   public isAdmin$: Observable<boolean> = this.currentUser$.pipe(
-    map((user:any) => user?.role === 'ADMIN') 
+    map((user: any) => user?.authority === 'ADMIN')
   );
 
   login(credentials: LoginRequest): Observable<AuthResponse> {
